@@ -27,11 +27,14 @@ st.markdown("""
     </style>
  """, unsafe_allow_html=True)
 
+import os
+
 @st.cache_resource
 def load_model():
     try:
-        model = joblib.load(r"C:\Users\banko\OneDrive\Desktop\customer_churn\customer_churn.pkl")
-        encoders = joblib.load(r"C:\Users\banko\OneDrive\Desktop\customer_churn\encoders.pkl")
+        base_dir = os.path.dirname(os.path.abspath(__file__))
+        model = joblib.load(os.path.join(base_dir, "customer_churn.pkl"))
+        encoders = joblib.load(os.path.join(base_dir, "encoders.pkl"))
         return model, encoders
     except FileNotFoundError:
         st.error("Model files not found. Run the notebook first")
